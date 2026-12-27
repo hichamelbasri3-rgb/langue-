@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Lecteur arabe</title>
+<meta name="claude:search" content="Lecteur de textes arabes. On touche un mot du texte et une fiche s'ouvre avec sa traduction française, sa racine et le sens de la racine, son wazn (schème) et ce que ce schème veut dire. La bibliothèque montre les livres avec leur couverture et la progression, et on peut y ajouter ses propres textes. Vert profond, motifs d'étoiles, grande écriture arabe, comme une application de lecture mot à mot. On glisse le doigt pour tourner les pages, avec thèmes clair, sépia et nuit, sommaire, signets, recherche et suivi des progrès. Un drapeau enregistre un mot dans la banque de mots, qu'on révise avec des cartes espacées comme dans Anki.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="star" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2"><path d="M14 14h36v36H14z"/><path d="M32 6.500 57.500 32 32 57.500 6.500 32z"/><path d="M0 32h6.500M57.500 32H64M32 0v6.500M32 57.500V64"/></g></pattern></defs></svg>
+<div id="home" class="view"><section class="top"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg><h1>Bibliothèque</h1><div class="now" id="now"></div></section>
+<section class="shelf"><div class="tiles" id="today"></div><h2>Mes livres</h2><div class="grid" id="grid"></div></section></div>
+<div id="bank" class="view" hidden><section class="top"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg><h1>Banque de mots</h1><div id="due"></div></section>
+<section class="shelf"><div id="tools"><input id="q" type="search" placeholder="Chercher en arabe ou en français" aria-label="Chercher dans la banque"><div class="seg" id="kind" role="group" aria-label="Filtrer"><button data-k="all" aria-pressed="true">Tous</button><button data-k="due">À réviser</button><button data-k="known">Bien connus</button></div></div>
+<h2 id="count"></h2><div id="list"></div><button id="export" hidden>Exporter mes mots (CSV)</button></section></div>
+<div id="prog" class="view" hidden><section class="top"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg><h1>Progrès</h1><div id="goal"></div></section><section class="shelf" id="stats"></section></div>
+<nav id="tabs" aria-label="Sections"><a href="#bibliotheque"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Livres</a><a href="#mots"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4.500L18 13H6"/></svg>Mots<b id="badge" hidden></b></a><a href="#progres"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Progrès</a></nav>
+<div id="rev" hidden></div>
+<div id="reader" hidden><header><button id="back" aria-label="Retour à la bibliothèque"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><h1 id="name" lang="ar" dir="rtl"></h1>
+<button id="look" aria-label="Chercher dans le livre"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21"/></svg></button><button id="mark" aria-label="Mettre un signet" aria-pressed="false"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg></button><button id="aa" aria-label="Affichage du texte">Aa</button></header>
+<button id="where" aria-label="Ouvrir le sommaire"><span id="chapter"></span><span id="count2"></span></button>
+<div id="stage"><main id="page"><div id="text" class="txt" lang="ar" dir="rtl"></div><div id="prep"><p id="info" role="status"></p><button id="all">Préparer cette page</button></div></main><div id="ghost" aria-hidden="true" hidden><div class="txt" lang="ar" dir="rtl"></div></div></div>
+<nav id="foot" aria-label="Pages"><button id="next" aria-label="Page suivante"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><input id="num" type="range" dir="rtl" min="1" aria-label="Page"><button id="prev" aria-label="Page précédente"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></nav></div>
+<section id="card" aria-label="Fiche du mot" aria-live="polite" hidden></section>
+<p id="toast" role="status" hidden></p>
+<dialog id="opt" class="sheet" aria-labelledby="ot"><h2 id="ot">Affichage</h2>
+<h3>Taille du texte</h3><div class="size"><button id="less" aria-label="Réduire le texte">A−</button><output id="px"></output><button id="more" aria-label="Agrandir le texte">A+</button></div>
+<h3 id="l1">Écriture</h3><div class="seg" role="group" aria-labelledby="l1" data-set="ecriture"><button data-v="naskh" style="font-family:'Noto Naskh Arabic'">Naskh كتاب</button><button data-v="amiri" style="font-family:Amiri">Amiri كتاب</button><button data-v="plex" style="font-family:'IBM Plex Sans Arabic'">Moderne كتاب</button></div>
+<h3 id="l2">Interligne</h3><div class="seg" role="group" aria-labelledby="l2" data-set="ligne"><button data-v="1.8">Serré</button><button data-v="2.1">Normal</button><button data-v="2.6">Large</button></div>
+<h3 id="l3">Fond</h3><div class="seg fonds" role="group" aria-labelledby="l3" data-set="fond"><button data-v="auto">Auto</button><button data-v="clair">Clair</button><button data-v="sepia">Sépia</button><button data-v="nuit">Nuit</button></div>
+<button class="main wide shut">Terminé</button></dialog>
+<dialog id="toc" class="sheet" aria-labelledby="tt"><h2 id="tt">Sommaire</h2><div id="marks"></div><h3>Chapitres</h3><div id="chaps"></div><button class="main wide shut">Fermer</button></dialog>
+<dialog id="find" class="sheet" aria-labelledby="ft"><h2 id="ft">Chercher dans le livre</h2><input id="fq" type="search" lang="ar" dir="rtl" aria-label="Mot arabe à chercher"><p id="fn" role="status"></p><div id="hits"></div><button class="main wide shut">Fermer</button></dialog>
+<dialog id="dlg" class="sheet" aria-labelledby="dt"><h2 id="dt">Ajouter un texte</h2>
+<label for="ttl">Titre</label><input id="ttl" type="text" maxlength="80">
+<label for="src">Colle ton texte ici, ou choisis un fichier .txt</label>
+<textarea id="src" lang="ar" dir="rtl"></textarea><input id="file" type="file" accept=".txt,text/plain" aria-label="Fichier .txt">
+<p id="err" role="alert" hidden></p>
+<div class="row"><button class="main" id="read">Ajouter et lire</button><button id="cancel">Fermer</button></div></dialog>
+<script src="srs.js"></script><script src="suivi.js"></script><script src="essai.js"></script><script src="app.js"></script></body></html>
