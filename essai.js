@@ -30,4 +30,4 @@ const D=[
 ['الْعِلْمِ','le savoir','nom d\'action',[AQ,['عِلْمِ','mot','nom']],'عِلْم','ع ل م','savoir','فِعْل','fiʿl','nom de l\'action elle-même','savoir + nom de l\'action = le savoir.'],
 ['السُّؤَالُ','la question','nom d\'action',[AL,['سُّؤَالُ','mot','nom']],'سُؤَال','س أ ل','demander, interroger','فُعَال','fuʿāl','nom de l\'action elle-même','demander + nom de l\'action = le fait de demander, donc la question.']];
 const K=['w','fr','type','parts','lemme','racine','racineFr','wazn','waznTr','waznFr','lien','doute'];
-const demo=Object.fromEntries(D.map(r=>[r[0],Object.fromEntries(K.map((k,i)=>[k,k==='parts'?(r[i]||[]).map(([ar,role,fr])=>({ar,role,fr})):r[i]??'']).concat([['ok',true]]))]));
+const demo=Object.fromEntries(D.map(r=>[r[0],Object.fromEntries(K.map((k,i)=>[k,k==='parts'?(r[i]||[]).map(([ar,role,fr])=>({ar,role,fr})):r[i]??'']).concat([['ok',true],['voc',r[0]]]))]));

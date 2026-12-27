@@ -15,4 +15,15 @@ const x={p:['b:2','a:1'],v:3,r:1,t:5},y={p:['a:1','c:1'],v:2,r:4,t:9},m=merge(x,
 A.equal(merge({page:3,t:1},{page:9,t:2}).page,9);A.equal(merge({page:3,t:3},{page:9,t:2}).page,3);A.equal(merge(undefined,x),x);
 const P=[['العِلْمُ','نورٌ'],['وآدابُ','الدارسِ','والعلمِ']];
 A.deepEqual(search(P,'علم'),[{p:0,a:0,b:0},{p:1,a:2,b:2}]);A.deepEqual(search(P,'اداب الدارس'),[{p:1,a:0,b:1}]);A.deepEqual(search(P,'ع'),[]);A.deepEqual(search(P,'  '),[]);
-A.equal(csv([['a"b','c\nd',null]]),'\ufeff"a""b","c d",""');console.log('unités ok');
+A.equal(csv([['a"b','c\nd',null]]),'\ufeff"a""b","c d",""');
+// leçons : chaque exemple se reconstruit depuis sa racine et son wazn, et chaque wazn mène à sa leçon
+const W=require('../wazn.js'),nu=s=>s.normalize('NFC').replace(/\u0652/g,'');
+for(const l of W.LECONS){A.equal(l.ex.length,5,l.w);for(const[r,m]of l.ex)A.equal(nu(W.form(l.w,r)),nu(m),l.w+' '+r)}
+for(const F of W.FAMILLES)for(const l of F.lecons)A.equal(W.lecon({wazn:l.w,type:F.cle==='verbe'?'verbe, passé':F.cle==='pluriel'?'nom, pluriel':'nom'}),l);
+// voyelles : seules les voyelles communes aux deux lectures sont mises, celles du livre ne bougent pas
+const{agree,skeleton}=require('../voyelles.js'),same_=(a,b,m)=>A.equal(a.normalize('NFC'),b.normalize('NFC'),m);
+let v=agree('كتاب','كِتَابٌ','كِتَابٌ');same_(v.v,'كِتَابٌ');A(v.sure);
+v=agree('كتاب','كِتَابٌ','كِتَابٍ');same_(v.v,'كِتَاب');A(!v.sure);
+v=agree('كُتب','كَتَبَ','كَتَبَ');same_(v.v,'كُتب');A(!v.sure);
+v=agree('كتاب','كَاتِب','كَاتِب');same_(v.v,'كتاب');A(!v.sure);A.equal(skeleton('كِتَابٌ'),'كتاب');
+console.log('unités ok');

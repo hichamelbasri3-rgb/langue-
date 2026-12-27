@@ -7,7 +7,10 @@ Une application pour lire des livres en arabe quand on parle français. On touch
 - **Lecture** : glisser pour tourner les pages (la suivante arrive par la gauche, comme dans un livre arabe), sommaire, signets, recherche sans tenir compte des voyelles, lecture plein écran en touchant la marge.
 - **Affichage** : taille du texte, trois écritures, interligne, fond clair, sépia ou nuit.
 - **Fiche d'un mot** : analyse en contexte par Claude, puis deuxième lecture de vérification ; mots de même racine déjà rencontrés ; traduction de la phrase.
-- **Banque de mots** : drapeau pour enregistrer, révision espacée (réglages classiques d'Anki), recherche, filtres, export CSV.
+- **Voyelles** : page par page, à la demande. Deux lectures séparées, seules les voyelles communes sont mises. Les voyelles du livre ne changent pas et ont leur couleur. Rien n'est ajouté entre ﴿ ﴾.
+- **Banque de mots** : drapeau pour enregistrer, mots cliquables avec un court passage du livre traduit et le retour à la page, révision espacée (réglages classiques d'Anki), recherche, filtres, export CSV.
+- **Sarf et wazn** : 63 leçons classées par type (sens, famille, 5 exemples), où se rangent les mots enregistrés, et une fiche pour les mots-outils.
+- **Ajouter un livre** : depuis un PDF, des photos ou un texte. Chaque page est lue deux fois, les différences sont signalées, une page illisible est refusée. Le livre reste sur l'appareil.
 - **Progrès** : objectif de pages par jour, série de jours, semaine, réussite aux révisions.
 
 ## Fichiers
@@ -17,10 +20,13 @@ Une application pour lire des livres en arabe quand on parle français. On touch
 | `index.html`, `style.css`, `app.js` | l'application |
 | `srs.js` | règles de la révision espacée |
 | `suivi.js` | activité, fusion entre appareils, recherche, export |
+| `wazn.js` | leçons de sarf et classement des mots |
+| `voyelles.js` | comparaison des deux lectures de voyelles |
+| `pdf/` | PDF.js 4.10.38 (Mozilla, licence Apache 2.0), pour ouvrir les PDF |
 | `essai.js` | fiches déjà prêtes du texte d'essai |
 | `livres.json`, `livres/` | catalogue et textes |
 
-## Ajouter un livre
+## Ajouter un livre au dépôt
 
 1. Mettre le texte dans `livres/<id>.txt`. `# titre arabe | titre français` ouvre un chapitre, `## titre` un sous-titre.
 2. Ajouter une entrée dans `livres.json` (`id`, `titre`, `fr`, `auteur`, `fond`, `fichier`).
