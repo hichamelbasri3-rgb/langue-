@@ -36,8 +36,8 @@ await p.reload();await p.waitForSelector('#text span');A(await p.locator('#all')
 const all=+await p.getAttribute('#num','max');let got='';for(let i=0;i<all;i++){got+=await p.locator('#text').evaluate(e=>e.textContent);if(i<all-1)await p.keyboard.press('ArrowLeft'),await p.waitForFunction(n=>+document.querySelector('#num').value===n,i+2)}
 A.equal(z(got),z(fs.readFileSync(ROOT+'/livres/adab.txt','utf8').replace(/^##? ([^|\n]*).*$/gm,'$1')));
 const fs0=await p.evaluate(()=>getComputedStyle(document.querySelector('#text')).fontSize);await p.click('#aa');await p.click('#more');A.equal(parseInt(await p.evaluate(()=>getComputedStyle(document.querySelector('#text')).fontSize)),parseInt(fs0)+4);await p.click('#less');
-for(const f of['nuit','sepia'])await p.click(`[data-v=${f}]`);A.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(243, 231, 205)');await p.click('[data-v=amiri]');await shot('h');await p.click('#opt .shut');await shot('i');
-await p.click('#aa');await p.click('[data-v=auto]');await p.click('[data-v=naskh]');await p.click('#opt .shut');
+for(const f of['nuit','sepia'])await p.click(`[data-v=${f}]`);A.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(239, 223, 189)');await p.click('[data-v=amiri]');await shot('h');await p.click('#opt .shut');await shot('i');
+await p.click('#aa');for(const f of['classique','eau']){await p.click(`[data-v=${f}]`);await p.waitForTimeout(200);await shot('fonds-'+f)}await p.click('[data-v=auto]');await p.click('[data-v=naskh]');await p.click('#opt .shut');
 // glisser : la page suivante vient de la gauche, un petit geste ne tourne pas, un geste vertical non plus
 const cdp=await cx.newCDPSession(p),num=()=>p.inputValue('#num').then(Number),touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
 const swipe=async(x,y,dx,dy,ms=16)=>{await touch('touchStart',x,y);for(let i=1;i<=8;i++){await touch('touchMove',x+dx*i/8,y+dy*i/8);await p.waitForTimeout(ms)}await touch('touchEnd');await p.waitForTimeout(420)};

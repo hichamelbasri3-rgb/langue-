@@ -5,7 +5,7 @@ Une application pour lire des livres en arabe quand on parle français. On touch
 ## Fonctions
 
 - **Lecture** : glisser pour tourner les pages (la suivante arrive par la gauche, comme dans un livre arabe), sommaire, signets, recherche sans tenir compte des voyelles, lecture plein écran en touchant la marge.
-- **Affichage** : taille du texte, trois écritures, interligne, fond clair, sépia ou nuit.
+- **Affichage** : taille du texte, trois écritures, interligne, et cinq fonds de lecture : livre classique (cadre enluminé), parchemin, blanc, vert d'eau, nuit étoilée, ou celui du téléphone.
 - **Fiche d'un mot** : au toucher, la traduction seule (une demande à Claude). « Afficher l'analyse sarf » ajoute la racine et le wazn : analyse, relecture, puis un contrôle sans IA (la racine mise dans le wazn doit redonner le mot), qui affiche un doute sinon ; mots de même racine déjà rencontrés ; traduction de la phrase.
 - **Voyelles** : page par page, à la demande. Deux lectures séparées, seules les voyelles communes sont mises. Les voyelles du livre ne changent pas et ont leur couleur. Rien n'est ajouté entre ﴿ ﴾.
 - **Banque de mots** : drapeau pour enregistrer, mots cliquables avec un court passage du livre traduit et le retour à la page, révision espacée (réglages classiques d'Anki), recherche, filtres, export CSV.

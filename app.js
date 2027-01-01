@@ -78,7 +78,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout
 const svg=(d,s=20)=>{const v=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');v.setAttribute('viewBox','0 0 24 24');v.setAttribute('class','i');v.setAttribute('width',s);v.setAttribute('height',s);v.setAttribute('aria-hidden','true');p.setAttribute('d',d);v.append(p);return v};
 const NS='http://www.w3.org/2000/svg';
 function cover(b){const c=el('button','cover');c.style.setProperty('--c',b.fond);c.setAttribute('aria-label','Lire '+(b.fr||b.titre));
-  const v=document.createElementNS(NS,'svg'),r=document.createElementNS(NS,'rect');v.setAttribute('aria-hidden','true');for(const[k,x]of[['width','100%'],['height','100%'],['fill','url(#star)']])r.setAttribute(k,x);v.append(r);
+  const v=document.createElementNS(NS,'svg'),r=document.createElementNS(NS,'use');v.setAttribute('aria-hidden','true');r.setAttribute('href','#reliure');v.append(r);
   const t=el('b','',b.titre);t.lang='ar';t.dir='auto';c.append(v,t);c.onclick=()=>visit(b.id);return c}
 const where=b=>{const p=pos(b.id);return p?`Page ${p[0]+1} sur ${p[1]}`:'Pas encore commencé'};
 function shelf(){
