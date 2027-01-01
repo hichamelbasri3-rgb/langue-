@@ -1,16 +1,16 @@
 # Lecteur arabe
 
-Une application pour lire des livres en arabe quand on parle français. On touche un mot : sa traduction dans la phrase, sa racine, son wazn (schème) et leur sens s'affichent.
+Une application pour lire des livres en arabe quand on parle français. On touche un mot : sa traduction dans la phrase s'affiche ; sa racine, son wazn (schème) et leur sens viennent à la demande.
 
 ## Fonctions
 
 - **Lecture** : glisser pour tourner les pages (la suivante arrive par la gauche, comme dans un livre arabe), sommaire, signets, recherche sans tenir compte des voyelles, lecture plein écran en touchant la marge.
 - **Affichage** : taille du texte, trois écritures, interligne, fond clair, sépia ou nuit.
-- **Fiche d'un mot** : analyse en contexte par Claude, puis deuxième lecture de vérification ; mots de même racine déjà rencontrés ; traduction de la phrase.
+- **Fiche d'un mot** : au toucher, la traduction seule (une demande à Claude). « Afficher l'analyse sarf » ajoute la racine et le wazn : analyse, relecture, puis un contrôle sans IA (la racine mise dans le wazn doit redonner le mot), qui affiche un doute sinon ; mots de même racine déjà rencontrés ; traduction de la phrase.
 - **Voyelles** : page par page, à la demande. Deux lectures séparées, seules les voyelles communes sont mises. Les voyelles du livre ne changent pas et ont leur couleur. Rien n'est ajouté entre ﴿ ﴾.
 - **Banque de mots** : drapeau pour enregistrer, mots cliquables avec un court passage du livre traduit et le retour à la page, révision espacée (réglages classiques d'Anki), recherche, filtres, export CSV.
-- **Sarf et wazn** : 63 leçons classées par type (sens, famille, 5 exemples), où se rangent les mots enregistrés, et une fiche pour les mots-outils.
-- **Ajouter un livre** : depuis un PDF, des photos ou un texte. Chaque page est lue deux fois, les différences sont signalées, une page illisible est refusée. Le livre reste sur l'appareil.
+- **Sarf et wazn** : 63 leçons classées par type (sens, famille, 5 exemples), où se rangent les mots enregistrés, 7 leçons sur les verbes selon leur racine (faible, redoublée, hamzée…), les 6 conjugaisons du verbe simple, et une fiche pour les mots-outils.
+- **Ajouter un livre** : depuis un PDF, des photos ou un texte. Chaque page est lue deux fois, les différences et les mots peut-être oubliés sont signalés, une page illisible est refusée. Le livre reste sur l'appareil.
 - **Progrès** : objectif de pages par jour, série de jours, semaine, réussite aux révisions.
 
 ## Fichiers
