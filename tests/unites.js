@@ -1,5 +1,5 @@
 // node tests/unites.js : règles de révision, suivi, recherche et export
-const A=require('assert'),{srs,midnight}=require('../srs.js'),{dayId,shift,merge,same,streak,search,csv}=require('../suivi.js');
+const A=require('assert'),{srs,midnight}=require('../srs.js'),{dayId,shift,total,bump,merge,same,streak,search,csv}=require('../suivi.js');
 const now=+new Date(2026,11,25,21,0),M=6e4,n={state:'learn',step:0,ivl:0,ease:2.5,reps:0,again:0,due:now};
 A.equal(srs(n,0,now).due-now,M);A.equal(srs(n,1,now).due-now,6*M);A.equal(srs(n,2,now).due-now,10*M);A.equal(srs(n,3,now).ivl,4);
 let c=srs(srs(n,2,now),2,now);A.equal(c.ivl,1);A.equal(c.due,midnight(now,1));A.equal(c.state,'review');
@@ -26,4 +26,21 @@ let v=agree('كتاب','كِتَابٌ','كِتَابٌ');same_(v.v,'كِتَا�
 v=agree('كتاب','كِتَابٌ','كِتَابٍ');same_(v.v,'كِتَاب');A(!v.sure);
 v=agree('كُتب','كَتَبَ','كَتَبَ');same_(v.v,'كُتب');A(!v.sure);
 v=agree('كتاب','كَاتِب','كَاتِب');same_(v.v,'كتاب');A(!v.sure);A.equal(skeleton('كِتَابٌ'),'كتاب');
-console.log('unités ok');
+v=agree('مُدَرِس','مُدَرِّس','مُدَرِّس');same_(v.v,'مُدَرِّس');A(v.sure); // chadda oubliée par le livre
+v=agree('مُدَرِس','مُدَرِّس','مُدَرِس');same_(v.v,'مُدَرِس');A(!v.sure);
+// compteurs de deux appareils : ils s'ajoutent, et une deuxième fusion ne compte rien deux fois
+let d1={p:[],v:2,r:0,t:1},d2=d1;for(let i=0;i<3;i++)d1=bump(d1,'tel',0);d2=bump(bump(d2,'pc',0),'pc',1);const mm=merge(d1,d2);A.equal(total(mm,0),6);A.equal(total(mm,1),1);A(same(merge(mm,d1),mm));A(same(merge(d2,d1),mm));
+A.equal(csv([['=1+1','-x','كتب']]),'\ufeff"\'=1+1","\'-x","كتب"');
+// leçons des racines et des six conjugaisons
+for(const t of W.RACINES){A.equal(t.ex.length,5);for(const[r]of t.ex)A.equal(W.typeRacine(r),t.id,r)}
+for(const b of W.BABS){A.equal(b.ex.length,5);const[p,q]=b.w.split(' ');for(const[r,x,y]of b.ex){A.equal(nu(W.form(p,r)),nu(x));if(!/^و/.test(r))A.equal(nu(W.form(q,r)),nu(y))}}
+for(const r of W.RACINES[0].ex)A(W.BABS.some(b=>{const[p,q]=b.w.split(' ');return nu(W.form(p,r[0]))===nu(r[1])&&nu(W.form(q,r[0]))===nu(r[2])}),r[0]);
+// un nom en ة ne va pas dans une leçon d'adjectif
+A.equal(W.lecon({wazn:'فَعِلَة',type:'nom, féminin pluriel'}),null);A.equal(W.lecon({wazn:'فَعِيلَة',type:'adjectif féminin'}).w,'فَعِيل');
+// contrôle sans IA : aucun faux doute sur les mots de référence, et les fiches faussées sont vues
+const REF=require('./reference.js'),f_=([lemme,racine,wazn,type='nom'])=>({lemme,racine,wazn,type,parts:[]});let vu=0,faux=0;
+for(const x of REF)A.equal(W.defaut(f_(x),x[4]||x[0]),'',x[0]);
+for(const x of REF)for(const y of REF)if(x[1]!==y[1]){faux++;vu+=!!W.defaut(f_([x[0],y[1],x[2],x[3]]),x[4]||x[0])}
+A(vu/faux>.95,vu+'/'+faux);A(W.defaut(f_(['مُدَرِّس','ك ت ب','مَفْعَل']),'مدرس'));A(W.defaut(f_(['مُعَلِّم','ع ل م','مَفْعَل']),'معلم'));
+A(W.defaut({...f_(['كِتَاب','ك ت ب','فِعَال']),parts:[{ar:'ال'},{ar:'كتب'}]},'الكتاب'));
+console.log('unités ok, racines faussées vues :',vu,'/',faux);
